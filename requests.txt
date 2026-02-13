@@ -1,0 +1,12 @@
+SELECT * FROM users
+SELECT users.last_name, users.first_name FROM users ORDER BY last_name
+SELECT users.first_name, users.last_name, users.registration_date FROM users ORDER BY registration_date DESC LIMIT 1
+SELECT users.first_name, users.last_name, users.birthdate FROM users WHERE users.birthdate LIKE '%-02-%'
+SELECT COUNT(*) FROM users
+SELECT users.first_name, users.last_name, addresses.city FROM users JOIN addresses ON users.address_id = addresses.id
+SELECT users.first_name, users.last_name, addresses.street FROM users JOIN addresses ON users.address_id=addresses.id WHERE addresses.number IS NULL
+SELECT products.name, products.price FROM products WHERE products.price > 1000
+SELECT products.name, pictures.url FROM products JOIN pictures ON pictures.product_id = products.id
+SELECT products.name, categories.title FROM products JOIN products_categories ON products.id = products_categories.product_id JOIN categories ON categories.id = products_categories.category_id WHERE categories.title="voyage"
+SELECT users.first_name, users.last_name FROM users JOIN orders ON orders.user_id = users.id GROUP BY users.id HAVING COUNT(orders.user_id)>10
+SELECT orders.*, users.last_name, users.first_name FROM orders join users ON orders.user_id = users.id WHERE registration_date = ( SELECT registration_date FROM users ORDER BY registration_date DESC LIMIT 1)
